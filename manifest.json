@@ -1,16 +1,16 @@
 {
-  "version": "latest",
+  "version": "fonts-09b7267b46a06dd7919c9bc1442a0d0b940bb71021f75a182270f9ef9c0fd2b2",
   "fonts": [
     {
       "id": "basic",
       "name": "Basic",
-      "version": "latest",
+      "version": "fonts-09b7267b46a06dd7919c9bc1442a0d0b940bb71021f75a182270f9ef9c0fd2b2",
       "license": "OFL-1.1",
       "attribution": "Copyright (c) 2011-2014, Sorkin Type Co (www.sorkintype.com), with Reserved Font Name 'Basic'. Licensed under the SIL Open Font License 1.1.",
       "postScriptName": "Basic-Regular",
       "asset": {
         "path": "Fonts/Basic-Regular.ttf",
-        "url": "https://github.com/anti-ltd/clink-fonts/releases/download/latest/Basic-Regular.ttf",
+        "url": "https://github.com/anti-ltd/clink-fonts/releases/download/fonts-09b7267b46a06dd7919c9bc1442a0d0b940bb71021f75a182270f9ef9c0fd2b2/Basic-Regular.ttf",
         "sha256": "077f7245f6459045495b1ca0493f2b426c421d2112d10b48a38ff8858a07397a",
         "byteCount": 58520
       }

@@ -3,8 +3,12 @@ name: Release fonts
 on:
   push:
     branches: [main]
-    paths: ["Fonts/**", "manifest.json", "tools/**", ".github/workflows/**"]
+    paths: ["Fonts/**", "tools/**", ".github/workflows/**"]
   workflow_dispatch:
+
+concurrency:
+  group: font-release
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -20,12 +24,27 @@ jobs:
         run: python3 tools/build-manifest.py
       - name: Validate release manifest
         run: python3 tools/validate-manifest.py
-      - name: Replace latest release
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Publish a permanent font release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        shell: bash
         run: |
-          mapfile -t assets < <(find Fonts -maxdepth 1 -type f \( -iname '*.ttf' -o -iname '*.otf' \) -print | sort)
-          gh release delete latest --yes --cleanup-tag 2>/dev/null || true
-          gh release create latest "${assets[@]}" manifest.json Fonts/OFL.txt \
-            --title "Latest fonts" \
-            --notes "Automatically published from main."
+          shopt -s nullglob
+          assets=()
+          while IFS= read -r font; do assets+=("$font"); done < <(
+            find Fonts -maxdepth 1 -type f \( -iname '*.ttf' -o -iname '*.otf' \) -print | sort)
+          [ ${#assets[@]} -gt 0 ] || { echo 'no font assets found' >&2; exit 1; }
+          assets+=(manifest.json Fonts/OFL.txt)
+          tag=$(python3 -c 'import json; print(json.load(open("manifest.json"))["version"])')
+          if draft=$(gh release view "$tag" --json isDraft --jq .isDraft); then
+            if [ "$draft" = true ]; then
+              # Resume an interrupted upload while the release is still hidden.
+              gh release upload "$tag" "${assets[@]}" --clobber
+              gh release edit "$tag" --draft=false --latest
+            else
+              gh release edit "$tag" --latest
+            fi
+          else
+            gh release create "$tag" "${assets[@]}" \
+              --target "$GITHUB_SHA" --title "Latest fonts" --draft
+            gh release edit "$tag" --draft=false --latest
+          fi

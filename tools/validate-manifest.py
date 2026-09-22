@@ -54,8 +54,13 @@ for font in manifest.get("fonts", []):
     url = asset.get("url", "")
     if not url.startswith("https://github.com/"):
         errors.append(f"{font_id}: asset URL must be an HTTPS GitHub URL")
-    if not asset.get("url", "").endswith(f"/releases/download/latest/{path.name}"):
-        errors.append(f"{font_id}: asset URL must point to the latest release asset")
+    # Releases are content-addressed, so the asset must sit under this
+    # manifest's own release tag: a cached manifest can then never resolve to
+    # a newer file whose checksum it does not know.
+    if not url.endswith(f"/releases/download/{manifest.get('version')}/{path.name}"):
+        errors.append(f"{font_id}: asset URL must point at this release's tag")
+    if font.get("version") != manifest.get("version"):
+        errors.append(f"{font_id}: font version must match the release tag")
 
 if not manifest.get("fonts"):
     errors.append("manifest must contain at least one font")
