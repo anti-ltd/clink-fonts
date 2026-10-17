@@ -3,7 +3,7 @@ name: Release fonts
 on:
   push:
     branches: [main]
-    paths: ["Fonts/**", "tools/**", ".github/workflows/**"]
+    paths: ["platforms.json", "Fonts/**", "tools/**", ".github/workflows/**"]
   workflow_dispatch:
 
 concurrency:
@@ -41,6 +41,8 @@ jobs:
               gh release upload "$tag" "${assets[@]}" --clobber
               gh release edit "$tag" --draft=false --latest
             else
+              # Platform targeting is catalog metadata; keep immutable assets intact.
+              gh release upload "$tag" manifest.json --clobber
               gh release edit "$tag" --latest
             fi
           else

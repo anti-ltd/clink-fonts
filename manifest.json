@@ -13,7 +13,8 @@
         "url": "https://github.com/anti-ltd/clink-fonts/releases/download/fonts-09b7267b46a06dd7919c9bc1442a0d0b940bb71021f75a182270f9ef9c0fd2b2/Basic-Regular.ttf",
         "sha256": "077f7245f6459045495b1ca0493f2b426c421d2112d10b48a38ff8858a07397a",
         "byteCount": 58520
-      }
+      },
+      "platform": "both"
     }
   ]
 }
