@@ -35,13 +35,13 @@ ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "anti-ltd/clink-fonts")
 
 METADATA = {
-    "Basic-Regular.ttf": {
-        "id": "basic",
-        "name": "Basic",
+    "WafferLatteEH.FontDaySunday.ttf": {
+        "id": "waffer-latte-eh-font-day-sunday",
+        "name": "Waffer Latte EH Font Day Sunday",
         "version": "latest",
         "license": "OFL-1.1",
-        "attribution": "Copyright (c) 2011-2014, Sorkin Type Co (www.sorkintype.com), with Reserved Font Name 'Basic'. Licensed under the SIL Open Font License 1.1.",
-        "postScriptName": "Basic-Regular",
+        "attribution": "Copyright © 2026 Kazzaeo. Licensed under the SIL Open Font License, Version 1.1.",
+        "postScriptName": "WafferLatteEH.FDS",
     },
 }
 
