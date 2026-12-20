@@ -1,31 +1,16 @@
 {
-  "version": "fonts-28d8d2370331038c3af9c4e20f5553e789d4d1c0257fa4f637d53259789e68eb",
+  "version": "fonts-a54f9213d1db520de5dd5681b24da1dcf116486b35f9287b6325828a1e3d45f4",
   "fonts": [
-    {
-      "id": "basic",
-      "name": "Basic",
-      "version": "fonts-28d8d2370331038c3af9c4e20f5553e789d4d1c0257fa4f637d53259789e68eb",
-      "license": "OFL-1.1",
-      "attribution": "Copyright (c) 2011-2014, Sorkin Type Co (www.sorkintype.com), with Reserved Font Name 'Basic'. Licensed under the SIL Open Font License 1.1.",
-      "postScriptName": "Basic-Regular",
-      "asset": {
-        "path": "Fonts/Basic-Regular.ttf",
-        "url": "https://github.com/pirenaflamara0-del/clink-fonts/releases/download/fonts-28d8d2370331038c3af9c4e20f5553e789d4d1c0257fa4f637d53259789e68eb/Basic-Regular.ttf",
-        "sha256": "077f7245f6459045495b1ca0493f2b426c421d2112d10b48a38ff8858a07397a",
-        "byteCount": 58520
-      },
-      "platform": "both"
-    },
     {
       "id": "waffer-latte-eh-font-day-sunday",
       "name": "Waffer Latte EH Font Day Sunday",
-      "version": "fonts-28d8d2370331038c3af9c4e20f5553e789d4d1c0257fa4f637d53259789e68eb",
+      "version": "fonts-a54f9213d1db520de5dd5681b24da1dcf116486b35f9287b6325828a1e3d45f4",
       "license": "OFL-1.1",
       "attribution": "Copyright © 2026 Kazzaeo. Licensed under the SIL Open Font License, Version 1.1.",
       "postScriptName": "WafferLatteEH.FDS",
       "asset": {
         "path": "Fonts/WafferLatteEH.FontDaySunday.ttf",
-        "url": "https://github.com/pirenaflamara0-del/clink-fonts/releases/download/fonts-28d8d2370331038c3af9c4e20f5553e789d4d1c0257fa4f637d53259789e68eb/WafferLatteEH.FontDaySunday.ttf",
+        "url": "https://github.com/pirenaflamara0-del/clink-fonts/releases/download/fonts-a54f9213d1db520de5dd5681b24da1dcf116486b35f9287b6325828a1e3d45f4/WafferLatteEH.FontDaySunday.ttf",
         "sha256": "6a1ac55223294bd4a58c24267cb515fb91f89730400f1760c9b96943799de864",
         "byteCount": 35588
       },
