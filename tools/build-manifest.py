@@ -43,14 +43,6 @@ METADATA = {
         "attribution": "Copyright © 2026 Kazzaeo. Licensed under the SIL Open Font License, Version 1.1.",
         "postScriptName": "WafferLatteEH.FDS",
     },
-    "Basic-Regular.ttf": {
-        "id": "basic",
-        "name": "Basic",
-        "version": "latest",
-        "license": "OFL-1.1",
-        "attribution": "Copyright (c) 2011-2014, Sorkin Type Co (www.sorkintype.com), with Reserved Font Name 'Basic'. Licensed under the SIL Open Font License 1.1.",
-        "postScriptName": "Basic-Regular",
-    },
 }
 
 # Each distinct set of bytes gets a permanent release URL. A cached manifest
